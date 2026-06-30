@@ -1,0 +1,38 @@
+{
+  "summary": "SOURDATE MVP first integration test. Backend: 19/19 pytest tests passed against public URL (auth register/login/me/patch, subscription status + Stripe checkout, contacts CRUD, SOS trigger, transcribe/tts/classify-sound structure, sound categories). Stripe checkout returned a real https://checkout.stripe.com URL. Audio endpoints accepted base64 input and returned expected schema (no live LLM quota failure observed during this run). Frontend (mobile viewport 390x844): Welcome screen renders with brand/tagline/CTAs; demo login (demo@sourdate.app/demo1234) succeeds and redirects to (tabs); all 4 tabs (Communiquer/Détection/SOS/Profil) navigable; Communiquer shows 3 mode chips (Voix→Texte, Texte→Voix, Conversation); Profile shows 'Essai · 6 j restants' trial badge and 3 accessibility switches; tapping profile-subscription-card opens /paywall with correct premium offer. No red screen errors, no API failures from UI. Mic & geolocation cannot work in web preview (expected on Expo web). Deprecated style warnings only (shadow*, pointerEvents) — non-blocking.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/auth/register", "issue": "Pydantic EmailStr rejects emails with reserved TLDs like '.test'. Not a bug, but worth documenting for test fixtures."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "all", "issues": ["RN-web warns 'shadow*' style props are deprecated, use boxShadow", "RN-web warns props.pointerEvents is deprecated, use style.pointerEvents", "useNativeDriver missing in web preview (expected on web, fine on native)"]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_sourdate_api.py", "/app/test_reports/pytest/sourdate_results.xml"],
+  "action_items": [
+    "(Optional, low priority) Migrate shadow* style props to boxShadow in src/theme shadows preset to silence RN-web deprecation warnings",
+    "(Optional) Replace props.pointerEvents with style.pointerEvents on any View using it",
+    "Document test-fixture caveat: use real TLDs (e.g. example.com) for register tests since Pydantic EmailStr blocks reserved TLDs like .test"
+  ],
+  "critical_code_review_comments": [
+    "server.py is ~780 lines and could be split into routers/auth.py, routers/audio.py, routers/sos.py for maintainability (not blocking).",
+    "Subscription gate (_ensure_subscription_active) is correctly applied to transcribe/tts/classify-sound; trial users with days_remaining>=0 pass through. Expired-trial 402 path not covered by automated tests (would need DB manipulation) — code path is straightforward in compute_subscription_state.",
+    "All MongoDB queries correctly project out _id. Good.",
+    "JWT_SECRET in /app/backend/.env is a placeholder ('sourdate_jwt_secret_change_in_production_2026') — fine for dev, must be rotated before prod.",
+    "expo-audio (not deprecated expo-av) is used — good.",
+    "expo-location used for SOS — good."
+  ],
+  "updated_files": ["/app/backend/tests/test_sourdate_api.py (new pytest suite)"],
+  "success_rate": {"backend": "100% (19/19)", "frontend": "100% (all flows: welcome, login, tab nav, profile, paywall)"},
+  "seed_data_creation": "Backend tests register ephemeral users with prefix 'test_<uuid>@example.com'; ContactsSOS test creates and deletes its own 'TEST Maman' contact. No leftover data of concern.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Backend regression tests live at /app/backend/tests/test_sourdate_api.py — run with `EXPO_PUBLIC_BACKEND_URL=https://sound-guard-5.preview.emergentagent.com pytest /app/backend/tests/test_sourdate_api.py -v`. Frontend testIDs of note: welcome-{brand,tagline,register-btn,login-btn}, login-{email-input,password-input,submit-button}, register-{fullname-input,email-input,password-input,submit-button}, mode-tab-{stt,tts,conversation}, stt-{record-button,transcript-card,transcript-text,copy-button,replay-button}, tts-{input,speak-button}, conv-{record-button,input,send-button}, profile-subscription-card. Demo user demo@sourdate.app/demo1234 already exists with active 7-day trial.",
+  "rca_of_issue": "N/A — no functional issues found."
+}
