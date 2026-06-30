@@ -1,0 +1,90 @@
+{
+  "theme_and_archetype": {
+    "domain": "Accessibility, Communication & Safety for Deaf/Hard of Hearing",
+    "theme": "Light",
+    "archetype": "Archetype 1 (Organic & Earthy) - Adapted for High Accessibility",
+    "reasoning": "A warm, reassuring, and professional aesthetic prevents the app from feeling 'clinical' or 'medical'. High contrast (AAA) is maintained for extreme readability, pairing warm earthy off-whites with deep charcoal text."
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Manrope",
+      "style_notes": "Highly legible geometric sans-serif. Use tight tracking for large sizes."
+    },
+    "body": {
+      "font_family": "Work Sans",
+      "style_notes": "Clean, highly readable sans-serif. Excellent for long transcripts in Voice-to-Text."
+    },
+    "scale_rules": {
+      "h1": "text-4xl font-black tracking-tight",
+      "h2": "text-2xl font-bold",
+      "body": "text-base sm:text-lg leading-relaxed",
+      "minimum_size": "16px (text-base) to prevent reading strain."
+    }
+  },
+  "colors": {
+    "background": {
+      "primary": "#FDFDFB",
+      "secondary": "#F4F2EC",
+      "scanner_bg": "#121212"
+    },
+    "text": {
+      "primary": "#0C101A",
+      "secondary": "#494E5A"
+    },
+    "brand_and_action": {
+      "primary_cta": "#D9480F",
+      "primary_cta_hover": "#B0370A",
+      "success_safe": "#2B8A3E",
+      "sos_danger": "#C92A2A",
+      "warning_alert": "#E67700"
+    },
+    "accessibility_notes": "Text must meet WCAG AAA (7:1 contrast). Avoid teal or purple. SOS and alerts use distinct, high-visibility red/orange."
+  },
+  "layout_and_spacing": {
+    "spacing_system": "Generous spacing. p-6 or p-8 for main containers.",
+    "patterns": {
+      "mobile_navigation": "Bottom tab navigation for the 4 main modules: Communiquer, Détection, SOS, Profil.",
+      "touch_targets": "Minimum 56px (h-14) for all interactive elements.",
+      "cards": "Subtle roundness (rounded-2xl), ambient shadow, 1px border (#E5E2DA) to ground elements."
+    }
+  },
+  "components": {
+    "buttons": "Min height 56px (h-14). Heavy padding, bold text. Use primary CTA color for main actions.",
+    "sound_scanner": "Visual 'radar' or 'audio scanner' interface. Must have concentric pulsing rings (CSS animations) reacting to ambient sounds. Background of scanner should be dark (#121212) to make the colorful alert icons (🐶🚑🔥) pop.",
+    "alerts": "Triple-cue system: Visual banner + full-screen flash option + simulated haptics (animations). Use categorical emojis or large icons for detected sounds.",
+    "paywall": "Warm, trustworthy design with clear 'Essai de 7 jours' (7-day trial) messaging. Use the provided image.",
+    "sos_button": "Oversized floating action button or prominent red tab. Immediate access to GPS + Contacts."
+  },
+  "motion_and_interaction": {
+    "visual_haptics": "Since users cannot hear audio cues, UI must provide strong visual feedback (ripples, color flashes, scaling) on clicks and alerts.",
+    "animations": "Smooth pulsing for the sound detector. High-contrast screen flash for critical alerts (e.g., Fire alarm)."
+  },
+  "media_and_assets": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Use clear, recognizable silhouettes. Avoid ambiguous symbols."
+    },
+    "images": [
+      {
+        "category": "paywall_hero",
+        "url": "https://images.unsplash.com/photo-1744880034743-7d75853080ea?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwyfHxhZnJpY2FuJTIwcGVyc29uJTIwdXNpbmclMjBzbWFydHBob25lJTIwc21pbGluZ3xlbnwwfHx8fDE3ODI4MTgwMzZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Smiling African woman using smartphone. Represents user confidence and independence."
+      },
+      {
+        "category": "onboarding_trust",
+        "url": "https://images.unsplash.com/photo-1655720358097-673f2a952cb7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwZGVhZiUyMHNpZ24lMjBsYW5ndWFnZXxlbnwwfHx8fDE3ODI4MTgwMzZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Close-up of hands holding each other. Conveys safety and community."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Build a React-based web app simulating the hybrid mobile app SOURDATE in French.",
+    "Prioritize a mobile-app feel using bottom tab navigation (Communiquer, Détection, SOS, Profil).",
+    "For the 'Détection intelligente des sons' screen, create an expressive visual scanner (pulsing rings using Framer Motion or pure CSS). Make it visually distinct.",
+    "Ensure extreme visual accessibility: text sizes >= 16px, touch targets >= 56px, high contrast.",
+    "Implement the MVP modules: Voice->Text, Text->Voice, Alternated conversation, SOS button, profile, and Stripe paywall with 7-day trial.",
+    "Include 'data-testid' on ALL interactive elements (buttons, inputs).",
+    "Replace sound feedback with visual feedback (pulsing, flashing, color changes).",
+    "Use standard HTML/divs with Tailwind for unique mobile layouts, avoiding rigid desktop card components."
+  ]
+}
